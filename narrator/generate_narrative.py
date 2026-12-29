@@ -2,8 +2,6 @@ import json
 import os
 from pathlib import Path
 
-from google import genai
-from google.genai import types
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +90,11 @@ outlier correction. Do not invent figures.
 """
 
     try:
+        # Import Gemini only when attempting API generation.
+        # This keeps the offline fallback usable without google-genai installed.
+        from google import genai
+        from google.genai import types
+
         client = genai.Client(
             api_key=api_key,
             http_options=types.HttpOptions(timeout=30000),
